@@ -447,3 +447,16 @@
   border-color: rgba(255, 159, 10, 0.45);
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.10), 0 0 20px rgba(255, 159, 10, 0.12);
 }
+/* Phone: the hero should end where its content ends, with no leftover space */
+@media (max-width: 700px) {
+  .hero,
+  .hero__container {
+    height: auto;
+    min-height: 0;
+    align-items: start;
+  }
+
+  .hero__portrait-wrap {
+    margin-bottom: 0;
+  }
+}
