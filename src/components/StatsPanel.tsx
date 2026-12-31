@@ -151,7 +151,10 @@ export default function StatsPanel() {
             </div>
             <div className="stats-panel__text">
               <span className="stats-panel__label">Focus</span>
-              <span className="stats-panel__val">Clean Code &amp; Scalability</span>
+              <span className="stats-panel__val">
+                <span className="stats-panel__val--long">Clean Code &amp; Scalability</span>
+                <span className="stats-panel__val--short">Clean Code</span>
+              </span>
               <span className="stats-panel__subtext">Full Stack Architecture</span>
             </div>
           </div>
