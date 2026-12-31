@@ -168,7 +168,7 @@ export default function ProfileSidebar() {
           <GraduationCap size={18} className="sidebar-meta__icon" />
           <div>
             <div className="sidebar-meta__name">Sohag University</div>
-            <div className="sidebar-meta__sub">Computer Science • 2023</div>
+            <div className="sidebar-meta__sub">BSc Mathematics • 2023</div>
           </div>
         </div>
 
