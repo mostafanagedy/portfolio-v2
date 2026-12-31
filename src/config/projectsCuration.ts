@@ -66,7 +66,7 @@ export const PROJECTS_CURATION: Record<string, ProjectCurationRule> = {
     customSlug: "amazon-ecommerce",
     customDescription:
       "Full-featured e-commerce platform with dynamic product catalog, interactive cart management, and responsive checkout interface.",
-    customScreenshot: "/images/project-amazon.png",
+    customScreenshot: "/images/project-amazon.webp",
     customTags: ["React", "Node.js", "MongoDB", "Express", "REST API", "Tailwind CSS"],
     customDemoUrl: "https://amazon-ecommerce-main.vercel.app",
     vercelProject: "amazon-ecommerce-main",
@@ -82,7 +82,7 @@ export const PROJECTS_CURATION: Record<string, ProjectCurationRule> = {
     customSlug: "portfolio-website",
     customDescription:
       "Personal portfolio & interactive showcase featuring glassmorphic UI, smooth micro-interactions, theme switching, and responsive design.",
-    customScreenshot: "/images/project-portfolio.png",
+    customScreenshot: "/images/project-portfolio.webp",
     customTags: ["React", "Next.js", "Tailwind CSS", "TypeScript", "Framer Motion"],
     customDemoUrl: "https://mostafanagedy.vercel.app",
     vercelProject: "portfolio-v2",
@@ -98,7 +98,7 @@ export const PROJECTS_CURATION: Record<string, ProjectCurationRule> = {
     customSlug: "e-commerce-store",
     customDescription:
       "Modern online storefront featuring item filtering, state-managed shopping bag, and streamlined checkout experience.",
-    customScreenshot: "/images/project-store.png",
+    customScreenshot: "/images/project-store.webp",
     customTags: ["React", "Redux", "Stripe", "REST API", "Tailwind CSS"],
     customDemoUrl: "https://e-commerce-f-red.vercel.app",
     vercelProject: "e-commerce-f",

@@ -418,8 +418,15 @@ export default function FeaturedProjects() {
                     const externalHref = item.url || item.github || "";
                     const desc = item.displayDescription || item.description;
                     const slug = item.slug;
-                    const img = item.displayScreenshot || item.image || "/images/project-amazon.png";
+                    const img = item.displayScreenshot || item.image || "/images/project-amazon.webp";
+                    const imgAlt = item.imageAlt || `${title} preview`;
                     const demoUrl = item.displayDemoUrl || item.url || item.homepage;
+                    // A repository link is not a live demo: only a real deployed
+                    // URL gets the "Open project" action.
+                    const liveUrl =
+                      demoUrl && /^https?:\/\//.test(demoUrl) && !/github\.com/i.test(demoUrl)
+                        ? demoUrl
+                        : "";
                     const githubUrl = item.html_url || item.github;
                     const tags = item.displayTags || item.tags || [];
                     const categoryBadge = item.categories?.[0] || "Featured";
@@ -437,7 +444,7 @@ export default function FeaturedProjects() {
                             >
                               <img
                                 src={img}
-                                alt={`${title} preview`}
+                                alt={imgAlt}
                                 className="fp-card__thumb-img"
                                 loading="lazy"
                                 width="640"
@@ -449,7 +456,7 @@ export default function FeaturedProjects() {
                             <Link href={`/projects/${slug}`}>
                               <img
                                 src={img}
-                                alt={`${title} preview screenshot`}
+                                alt={imgAlt}
                                 className="fp-card__thumb-img"
                                 loading="lazy"
                                 width="640"
@@ -538,15 +545,15 @@ export default function FeaturedProjects() {
                               </Link>
                             )}
 
-                            {demoUrl && (
+                            {liveUrl && (
                               <a
-                                href={demoUrl}
+                                href={liveUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="fp-card__demo-btn"
-                                aria-label={`Open Live Demo for ${title}`}
+                                aria-label={`Open the live ${title} project`}
                               >
-                                <span>Live Demo</span>
+                                <span>Open project</span>
                                 <ExternalLink size={13} aria-hidden="true" />
                               </a>
                             )}

@@ -9,6 +9,8 @@ export interface Project {
   url: string;
   github?: string;
   image: string;
+  /** Alt text describing what the card image actually shows. */
+  imageAlt: string;
   categories: string[];
   tags: string[];
   featured?: boolean;
@@ -29,7 +31,9 @@ export const projects: Project[] = [
       "Team-built healthcare platform: OCR reads medication details, then smart reminders, missed-dose alerts and caregiver notifications keep patients on track.",
     url: "https://github.com/Abdelrahman-Mahmoud-Elsaeed/MediMind",
     github: "https://github.com/Abdelrahman-Mahmoud-Elsaeed/MediMind",
-    image: "/images/project-medimind.svg",
+    image: "/images/project-medimind.webp",
+    imageAlt:
+      "MediMind app screens: the patient home dashboard and the daily medication schedule",
     categories: ["Full Stack", "Web App"],
     tags: ["Next.js", "Node.js", "MongoDB", "Redis", "OCR"],
     featured: true,
@@ -44,7 +48,9 @@ export const projects: Project[] = [
       "Multi-vendor commerce platform with JWT authentication, role-based access control and complete product and order workflows for buyers and sellers.",
     url: "https://github.com/mostafanagedy/NeGo_App",
     github: "https://github.com/mostafanagedy/NeGo_App",
-    image: "/images/project-nego.svg",
+    image: "/images/project-nego.webp",
+    imageAlt:
+      "NeGo cover plate: project name, stack and an abstract marketplace motif",
     categories: ["Full Stack", "E-commerce"],
     tags: ["React", "Node.js", "Express", "MongoDB", "JWT"],
     featured: true,
@@ -58,7 +64,9 @@ export const projects: Project[] = [
       "Amazon-style storefront: product catalogue with search and category filters, a persistent cart and a multi-step validated checkout, fed by a live product API.",
     url: "https://amazon-ecommerce-main.vercel.app",
     github: "https://github.com/mostafanagedy/AmazonEcommerce-main",
-    image: "/images/project-amazon.png",
+    image: "/images/project-amazon.webp",
+    imageAlt:
+      "The Amazon E-commerce storefront: product grid with search, cart and Prime badges",
     categories: ["Full Stack", "E-commerce"],
     tags: ["React", "Vite", "Tailwind CSS", "REST API"],
     featured: true,
@@ -72,7 +80,9 @@ export const projects: Project[] = [
       "Storefront with item filtering, a state-managed shopping bag and a streamlined checkout flow, built as a focused front-end exercise.",
     url: "https://e-commerce-f-red.vercel.app",
     github: "https://github.com/mostafanagedy/E-COMMERCE-f",
-    image: "/images/project-store.png",
+    image: "/images/project-store.webp",
+    imageAlt:
+      "The E-commerce Store home page: hero with a featured chair and the featured products row",
     categories: ["Frontend", "E-commerce"],
     tags: ["React", "Redux", "Stripe", "REST API"],
     featured: true,
@@ -86,7 +96,9 @@ export const projects: Project[] = [
       "This site: Next.js 15 and TypeScript with its own API routes, live GitHub sync, a certificate library and a visitor dashboard.",
     url: "https://mostafanagedy.vercel.app",
     github: "https://github.com/mostafanagedy/portfolio-v2",
-    image: "/images/project-portfolio.png",
+    image: "/images/project-portfolio.webp",
+    imageAlt:
+      "This portfolio site home page: hero, profile card and the sidebar links",
     categories: ["Frontend", "Web App"],
     tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     featured: true,
