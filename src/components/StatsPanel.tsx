@@ -178,7 +178,6 @@ export default function StatsPanel() {
         All my social profiles
         <span aria-hidden="true">→</span>
       </a>
-      </div>
     </div>
   );
 }
