@@ -45,15 +45,16 @@ export const projects: Project[] = [
     slug: "nego",
     repoName: "NeGo_App",
     description:
-      "Multi-vendor commerce platform with JWT authentication, role-based access control and complete product and order workflows for buyers and sellers.",
-    url: "https://github.com/mostafanagedy/NeGo_App",
+      "Live social platform with a feed, stories, friendships, groups, events and a marketplace. Next.js on Vercel, an Express API on Render and MongoDB Atlas behind JWT authentication.",
+    url: "https://ne-go-app.vercel.app",
     github: "https://github.com/mostafanagedy/NeGo_App",
     image: "/images/project-nego.webp",
     imageAlt:
-      "NeGo cover plate: project name, stack and an abstract marketplace motif",
-    categories: ["Full Stack", "E-commerce"],
-    tags: ["React", "Node.js", "Express", "MongoDB", "JWT"],
+      "The live NeGo feed signed in as a demo user: story row, post composer and seeded posts with the friends and trending panels",
+    categories: ["Full Stack", "Social"],
+    tags: ["Next.js", "Node.js", "Express", "MongoDB", "JWT"],
     featured: true,
+    externalOnly: true,
   },
   {
     id: 3,
