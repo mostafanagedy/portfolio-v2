@@ -10,6 +10,7 @@ import {
   Share2
 } from "lucide-react";
 import { BrandIcons } from "./TechIcons";
+import { GmailMark } from "./BrandMarks";
 import { socialLinks, freelancePlatforms, portfolioLinks, followUsOn } from "../data/socialLinks";
 import "./ProfileSidebar.css";
 
@@ -23,8 +24,8 @@ export default function ProfileSidebar() {
           className="sidebar-row sidebar-row--mail"
           title="Send an email"
         >
-          <div className="sidebar-row__icon-box">
-            <Mail size={16} />
+          <div className="sidebar-row__icon-box sidebar-row__icon-box--brand">
+            <GmailMark size={18} />
           </div>
           <span className="sidebar-row__text">{socialLinks.email}</span>
         </a>
@@ -65,7 +66,7 @@ export default function ProfileSidebar() {
           title="GitHub Profile"
         >
           <div className="sidebar-row__icon-box">
-            <BrandIcons.GitHub size={16} />
+            <BrandIcons.GitHub size={16} color="#e6edf3" />
           </div>
           <span className="sidebar-row__text">github.com/mostafanagedy</span>
           <ExternalLink size={13} className="sidebar-row__arrow" />
@@ -79,7 +80,7 @@ export default function ProfileSidebar() {
           title="Dev.to Profile"
         >
           <div className="sidebar-row__icon-box">
-            <BrandIcons.Devto size={16} />
+            <BrandIcons.Devto size={16} color="#ffffff" />
           </div>
           <span className="sidebar-row__text">dev.to/mostafanagedy</span>
           <ExternalLink size={13} className="sidebar-row__arrow" />
@@ -95,6 +96,14 @@ export default function ProfileSidebar() {
         <div className="sidebar-follow-icons">
           {followUsOn.map((item) => {
             const Icon = BrandIcons[item.iconKey];
+            const brandColors: Record<string, string> = {
+              TikTok: "#ffffff",
+              YouTube: "#FF0000",
+              Instagram: "#E4405F",
+              Facebook: "#1877F2",
+              Discord: "#5865F2",
+              XTwitter: "#ffffff",
+            };
             return (
               <a
                 key={item.name}
@@ -105,7 +114,7 @@ export default function ProfileSidebar() {
                 title={`${item.name} (${item.handle})`}
                 aria-label={item.name}
               >
-                <Icon size={15} />
+                <Icon size={15} color={brandColors[item.iconKey] || undefined} />
               </a>
             );
           })}
