@@ -187,7 +187,6 @@ export default function ProjectCarousel() {
                 </div>
                 <div className="pcarousel__body">
                   <h3 className="pcarousel__card-title">{project.title}</h3>
-                  <p className="pcarousel__card-desc">{project.description}</p>
                   <ul className="pcarousel__tags" aria-label="Stack">
                     {project.tags.slice(0, 4).map((tag) => (
                       <li key={tag} className="pcarousel__tag">
@@ -195,14 +194,20 @@ export default function ProjectCarousel() {
                       </li>
                     ))}
                   </ul>
-                  <span className="pcarousel__cta">
-                    {isExternal ? "Open project" : "View project"}
-                    {isExternal ? (
-                      <ExternalLink size={13} aria-hidden="true" />
-                    ) : (
-                      <ArrowRight size={13} aria-hidden="true" />
-                    )}
-                  </span>
+                  {/* Body copy belongs to the card facing the viewer only: a
+                      neighbour showing a paragraph reads as clipped text behind
+                      the active card, not as depth. */}
+                  <div className={`pcarousel__more${isActive ? " is-shown" : ""}`}>
+                    <p className="pcarousel__card-desc">{project.description}</p>
+                    <span className="pcarousel__cta">
+                      {isExternal ? "Open project" : "View project"}
+                      {isExternal ? (
+                        <ExternalLink size={13} aria-hidden="true" />
+                      ) : (
+                        <ArrowRight size={13} aria-hidden="true" />
+                      )}
+                    </span>
+                  </div>
                 </div>
               </>
             );
