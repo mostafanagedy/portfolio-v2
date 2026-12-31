@@ -3,53 +3,92 @@ export interface Project {
   title: string;
   slug: string;
   repoName?: string;
+  /** Short pitch: what the project is and what it does. */
   description: string;
+  /** Primary link: the live demo, or the repository when there is no live demo. */
   url: string;
   github?: string;
   image: string;
   categories: string[];
   tags: string[];
   featured?: boolean;
+  /**
+   * True when the project lives outside this account (for example a team
+   * repository owned by a teammate). Those cards link straight out, because
+   * there is no repository in this account for the detail page to read.
+   */
+  externalOnly?: boolean;
 }
 
 export const projects: Project[] = [
   {
     id: 1,
-    title: "Amazon E-commerce",
-    slug: "amazon-ecommerce",
-    repoName: "AmazonEcommerce-main",
-    description: "Full-featured e-commerce platform with dynamic product catalog, interactive cart management, and responsive checkout interface.",
-    url: "https://amazon-ecommerce-main.vercel.app",
-    github: "https://github.com/mostafanagedy/AmazonEcommerce-main",
-    image: "/images/project-amazon.png",
-    categories: ["Full Stack", "E-commerce"],
-    tags: ["React", "Node.js", "MongoDB", "Express", "REST API"],
+    title: "MediMind",
+    slug: "medimind",
+    description:
+      "Team-built healthcare platform: OCR reads medication details, then smart reminders, missed-dose alerts and caregiver notifications keep patients on track.",
+    url: "https://github.com/Abdelrahman-Mahmoud-Elsaeed/MediMind",
+    github: "https://github.com/Abdelrahman-Mahmoud-Elsaeed/MediMind",
+    image: "/images/project-medimind.svg",
+    categories: ["Full Stack", "Web App"],
+    tags: ["Next.js", "Node.js", "MongoDB", "Redis", "OCR"],
     featured: true,
+    externalOnly: true,
   },
   {
     id: 2,
-    title: "Portfolio Website",
-    slug: "portfolio-website",
-    repoName: "portfolio-v2",
-    description: "Personal portfolio & interactive showcase featuring glassmorphic UI, smooth micro-interactions, theme switching, and responsive design.",
-    url: "https://mostafanagedy.vercel.app",
-    github: "https://github.com/mostafanagedy/portfolio-v2",
-    image: "/images/project-portfolio.png",
-    categories: ["Frontend"],
-    tags: ["React", "Next.js", "Tailwind CSS", "Framer Motion"],
+    title: "NeGo",
+    slug: "nego",
+    repoName: "NeGo_App",
+    description:
+      "Multi-vendor commerce platform with JWT authentication, role-based access control and complete product and order workflows for buyers and sellers.",
+    url: "https://github.com/mostafanagedy/NeGo_App",
+    github: "https://github.com/mostafanagedy/NeGo_App",
+    image: "/images/project-nego.svg",
+    categories: ["Full Stack", "E-commerce"],
+    tags: ["React", "Node.js", "Express", "MongoDB", "JWT"],
     featured: true,
   },
   {
     id: 3,
+    title: "Amazon E-commerce",
+    slug: "amazon-ecommerce",
+    repoName: "AmazonEcommerce-main",
+    description:
+      "Amazon-style storefront: product catalogue with search and category filters, a persistent cart and a multi-step validated checkout, fed by a live product API.",
+    url: "https://amazon-ecommerce-main.vercel.app",
+    github: "https://github.com/mostafanagedy/AmazonEcommerce-main",
+    image: "/images/project-amazon.png",
+    categories: ["Full Stack", "E-commerce"],
+    tags: ["React", "Vite", "Tailwind CSS", "REST API"],
+    featured: true,
+  },
+  {
+    id: 5,
     title: "E-commerce Store",
     slug: "e-commerce-store",
     repoName: "E-COMMERCE-f",
-    description: "Modern online storefront featuring item filtering, state-managed shopping bag, and streamlined checkout experience.",
+    description:
+      "Storefront with item filtering, a state-managed shopping bag and a streamlined checkout flow, built as a focused front-end exercise.",
     url: "https://e-commerce-f-red.vercel.app",
     github: "https://github.com/mostafanagedy/E-COMMERCE-f",
     image: "/images/project-store.png",
     categories: ["Frontend", "E-commerce"],
     tags: ["React", "Redux", "Stripe", "REST API"],
+    featured: true,
+  },
+  {
+    id: 5,
+    title: "Portfolio Website",
+    slug: "portfolio-website",
+    repoName: "portfolio-v2",
+    description:
+      "This site: Next.js 15 and TypeScript with its own API routes, live GitHub sync, a certificate library and a visitor dashboard.",
+    url: "https://mostafanagedy.vercel.app",
+    github: "https://github.com/mostafanagedy/portfolio-v2",
+    image: "/images/project-portfolio.png",
+    categories: ["Frontend", "Web App"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     featured: true,
   },
 ];

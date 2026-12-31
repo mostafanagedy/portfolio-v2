@@ -1,0 +1,303 @@
+/* ===== 3D PROJECT CAROUSEL =====
+   A coverflow deck built from real 3D transforms: the stage owns the
+   perspective, the deck preserves 3D, and each card sits at its own depth
+   (translateZ) and angle (rotateY) so the row reads as one solid object
+   turning rather than a list sliding sideways. */
+
+.pcarousel {
+  --pc-card-w: clamp(232px, 27vw, 340px);
+  --pc-stage-h: clamp(400px, 44vw, 500px);
+  position: relative;
+  margin: clamp(28px, 4vh, 56px) 0 clamp(12px, 2vh, 24px);
+  padding: clamp(18px, 2.4vw, 28px) 0 0;
+  outline: none;
+}
+
+.pcarousel:focus-visible {
+  outline: 2px solid var(--color-accent, #ff9f0a);
+  outline-offset: 6px;
+  border-radius: 18px;
+}
+
+.pcarousel__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: clamp(12px, 1.6vh, 20px);
+}
+
+.pcarousel__eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-accent, #ff9f0a);
+  margin-bottom: 6px;
+}
+
+.pcarousel__title {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-text, #f5f6f8);
+}
+
+.pcarousel__title-accent {
+  color: var(--color-accent, #ff9f0a);
+}
+
+.pcarousel__controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.pcarousel__btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.16));
+  background: var(--color-surface, rgba(255, 255, 255, 0.06));
+  color: var(--color-text, #f5f6f8);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.pcarousel__btn:hover {
+  background: var(--color-accent, #ff9f0a);
+  border-color: var(--color-accent, #ff9f0a);
+  color: #10131a;
+  transform: translateY(-1px);
+}
+
+.pcarousel__btn:focus-visible {
+  outline: 2px solid var(--color-accent, #ff9f0a);
+  outline-offset: 3px;
+}
+
+.pcarousel__counter {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted, rgba(245, 246, 248, 0.6));
+  min-width: 44px;
+  text-align: center;
+}
+
+.pcarousel__counter strong {
+  color: var(--color-text, #f5f6f8);
+}
+
+/* The stage is the camera: it owns perspective and clips the deck. */
+.pcarousel__stage {
+  position: relative;
+  height: var(--pc-stage-h);
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.pcarousel.is-dragging .pcarousel__stage {
+  cursor: grabbing;
+}
+
+/* The deck keeps its children in 3D space so translateZ is honest depth. */
+.pcarousel__deck {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.28s ease-out;
+}
+
+.pcarousel.is-dragging .pcarousel__deck {
+  transition: none;
+}
+
+.pcarousel__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--pc-card-w);
+  margin-top: calc(var(--pc-stage-h) / -2 + 8px);
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.4s ease, filter 0.4s ease;
+  will-change: transform, opacity;
+}
+
+.pcarousel__card.is-near {
+  filter: saturate(0.92);
+}
+
+.pcarousel__link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--color-surface-strong, rgba(18, 21, 28, 0.92));
+  border: 1px solid var(--color-border, rgba(255, 255, 255, 0.14));
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.75);
+  backface-visibility: hidden;
+}
+
+.pcarousel__card.is-active .pcarousel__link {
+  border-color: color-mix(in srgb, var(--color-accent, #ff9f0a) 55%, transparent);
+  box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.8),
+    0 0 0 1px color-mix(in srgb, var(--color-accent, #ff9f0a) 28%, transparent);
+}
+
+.pcarousel__card.is-active .pcarousel__link:hover {
+  transform: translateY(-2px);
+  transition: transform 0.2s ease;
+}
+
+.pcarousel__link:focus-visible {
+  outline: 2px solid var(--color-accent, #ff9f0a);
+  outline-offset: 4px;
+}
+
+.pcarousel__media {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(140deg, #14171f, #1d2129);
+}
+
+.pcarousel__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.pcarousel__body {
+  padding: 14px 16px 16px;
+  transition: opacity 0.3s ease;
+}
+
+/* Receding cards stay readable but recede: no blur, no smeared text. */
+.pcarousel__card:not(.is-active) .pcarousel__body {
+  opacity: 0.5;
+}
+
+.pcarousel__card-title {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text, #f5f6f8);
+}
+
+.pcarousel__card-desc {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--color-text-muted, rgba(245, 246, 248, 0.68));
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pcarousel__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.pcarousel__tag {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--color-accent, #ff9f0a) 85%, #ffffff);
+  background: color-mix(in srgb, var(--color-accent, #ff9f0a) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent, #ff9f0a) 22%, transparent);
+}
+
+.pcarousel__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-accent, #ff9f0a);
+}
+
+.pcarousel__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pcarousel__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: var(--color-border, rgba(255, 255, 255, 0.24));
+  transition: background 0.2s ease, width 0.2s ease;
+}
+
+.pcarousel__dot.is-active {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--color-accent, #ff9f0a);
+}
+
+.pcarousel__dot:focus-visible {
+  outline: 2px solid var(--color-accent, #ff9f0a);
+  outline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .pcarousel {
+    --pc-card-w: clamp(210px, 62vw, 300px);
+    --pc-stage-h: clamp(380px, 92vw, 460px);
+  }
+}
+
+@media (max-width: 560px) {
+  .pcarousel {
+    --pc-card-w: min(74vw, 280px);
+    --pc-stage-h: 400px;
+  }
+
+  .pcarousel__header {
+    align-items: center;
+  }
+
+  .pcarousel__card-desc {
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* Motion is decoration here: with reduced motion the deck jumps, never slides. */
+@media (prefers-reduced-motion: reduce) {
+  .pcarousel__deck,
+  .pcarousel__card,
+  .pcarousel__body,
+  .pcarousel__btn,
+  .pcarousel__dot {
+    transition: none !important;
+  }
+}

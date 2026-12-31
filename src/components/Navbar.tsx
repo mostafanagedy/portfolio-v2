@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon, Download } from "lucide-react";
 import NajdiLogo from "./NajdiLogo";
 import { BrandIcons } from "./TechIcons";
 import { socialLinks, freelancePlatforms, followUsOn } from "../data/socialLinks";
@@ -94,6 +94,16 @@ export default function Navbar({ theme, onThemeToggle }: NavbarProps) {
 
         {/* Actions: Theme Toggle & Mobile Menu */}
         <div className="navbar__actions">
+          <a
+            href="/Mostafa-Nagdy-CV.pdf"
+            download="Mostafa-Nagedy-CV.pdf"
+            className="navbar__cv-btn"
+            aria-label="Download Mostafa Nagedy's CV as a PDF"
+          >
+            <Download size={14} aria-hidden="true" />
+            <span>Download CV</span>
+          </a>
+
           <button
             type="button"
             className={`navbar__theme-toggle${
@@ -160,6 +170,18 @@ export default function Navbar({ theme, onThemeToggle }: NavbarProps) {
                 );
               })}
             </ul>
+
+            {/* CV download */}
+            <a
+              href="/Mostafa-Nagdy-CV.pdf"
+              download="Mostafa-Nagedy-CV.pdf"
+              className="navbar__mobile-cv"
+              aria-label="Download Mostafa Nagedy's CV as a PDF"
+              onClick={() => setMenuOpen(false)}
+            >
+              <Download size={16} aria-hidden="true" />
+              <span>Download CV</span>
+            </a>
 
             {/* Quick Social Media Bar */}
             <div className="navbar__mobile-social-section">

@@ -35,13 +35,12 @@ const FEATURED_CATEGORIES: { id: CategoryFilter; label: string }[] = [
 ];
 
 export default function FeaturedProjects() {
-  const [viewMode, setViewMode] = useState<ViewMode>("repos");
+  const [viewMode, setViewMode] = useState<ViewMode>("featured");
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("All");
 
   // GitHub Live State (with Curation Overrides & Auto Discovery)
   const {
     repos,
-    featuredRepos,
     totalCount,
     isLoading,
     isRefreshing,
@@ -72,9 +71,21 @@ export default function FeaturedProjects() {
     return [{ name: "All", count: repos.length }, ...sortedLangs];
   }, [repos]);
 
+  // Repositories with no description are hidden from the grid. A card that
+  // only says "No description provided" reads as filler, so the grid shows the
+  // projects that actually say what they are. Curated repositories always keep
+  // a description, so they stay.
+  const describedRepos = useMemo(
+    () =>
+      repos.filter(
+        (repo) => ((repo.displayDescription || repo.description) || "").trim().length > 0
+      ),
+    [repos]
+  );
+
   // Filter & Sort GitHub Repositories
   const filteredRepos = useMemo(() => {
-    let result = [...repos];
+    let result = [...describedRepos];
 
     // 1. Text Search Filter (name, displayName, description, language, tags, topics)
     if (searchQuery.trim()) {
@@ -120,33 +131,22 @@ export default function FeaturedProjects() {
     });
 
     return result;
-  }, [repos, searchQuery, selectedLanguage, sortBy]);
+  }, [describedRepos, searchQuery, selectedLanguage, sortBy]);
 
-  // Unified Featured Projects: uses dynamic featuredRepos from API/curation, or falls back to projects
+  // Curated showcase: the projects in src/data/projects.ts, in the order they
+  // are written there. The GitHub view below covers the full repository list.
+  const showcaseProjects = useMemo(() => projects.filter((p) => p.featured !== false), []);
+
   const displayFeaturedList = useMemo(() => {
-    if (featuredRepos && featuredRepos.length > 0) {
-      if (activeCategory === "All") return featuredRepos;
-      return featuredRepos.filter((item) =>
-        item.categories?.some((c) => c.toLowerCase() === activeCategory.toLowerCase())
-      );
-    }
+    if (activeCategory === "All") return showcaseProjects;
+    return showcaseProjects.filter((p) => p.categories.includes(activeCategory as any));
+  }, [showcaseProjects, activeCategory]);
 
-    // Fallback if API hasn't loaded yet
-    if (activeCategory === "All") return projects;
-    return projects.filter((p) => p.categories.includes(activeCategory as any));
-  }, [featuredRepos, activeCategory]);
-
-  const featuredTotalCount = featuredRepos.length > 0 ? featuredRepos.length : projects.length;
+  const featuredTotalCount = showcaseProjects.length;
 
   const getFeaturedCategoryCount = (cat: CategoryFilter) => {
-    if (featuredRepos && featuredRepos.length > 0) {
-      if (cat === "All") return featuredRepos.length;
-      return featuredRepos.filter((r) =>
-        r.categories?.some((c) => c.toLowerCase() === cat.toLowerCase())
-      ).length;
-    }
-    if (cat === "All") return projects.length;
-    return projects.filter((p) => p.categories.includes(cat as any)).length;
+    if (cat === "All") return showcaseProjects.length;
+    return showcaseProjects.filter((p) => p.categories.includes(cat as any)).length;
   };
 
   const clearFilters = () => {
@@ -185,8 +185,8 @@ export default function FeaturedProjects() {
               >
                 <GitBranch size={15} aria-hidden="true" />
                 <span>All Repositories</span>
-                <span className="fp-mode-badge" title="Live repository count from GitHub">
-                  {totalCount > 0 ? totalCount : 32}
+                <span className="fp-mode-badge" title="Public repositories with a description">
+                  {describedRepos.length > 0 ? describedRepos.length : totalCount}
                 </span>
               </button>
 
@@ -306,7 +306,8 @@ export default function FeaturedProjects() {
               <div className="fp-repos-meta">
                 <span className="fp-repos-count">
                   Showing <strong>{filteredRepos.length}</strong> of{" "}
-                  <strong>{totalCount > 0 ? totalCount : repos.length}</strong> public repositories
+                  <strong>{describedRepos.length}</strong> public repositories with a
+                  description
                 </span>
                 {isRefreshing && (
                   <span className="fp-refreshing-tag">
@@ -413,6 +414,8 @@ export default function FeaturedProjects() {
                 >
                   {displayFeaturedList.map((item: any) => {
                     const title = item.displayName || item.title || item.name;
+                    const isExternal = item.externalOnly === true;
+                    const externalHref = item.url || item.github || "";
                     const desc = item.displayDescription || item.description;
                     const slug = item.slug;
                     const img = item.displayScreenshot || item.image || "/images/project-amazon.png";
@@ -425,17 +428,36 @@ export default function FeaturedProjects() {
                       <article key={item.id} className="fp-card">
                         {/* Screenshot Preview with consistent 16:9 ratio */}
                         <div className="fp-card__thumb-box">
-                          <Link href={`/projects/${slug}`}>
-                            <img
-                              src={img}
-                              alt={`${title} preview screenshot`}
-                              className="fp-card__thumb-img"
-                              loading="lazy"
-                              width="640"
-                              height="360"
-                            />
-                            <div className="fp-card__thumb-overlay" />
-                          </Link>
+                          {isExternal ? (
+                            <a
+                              href={externalHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Open ${title}`}
+                            >
+                              <img
+                                src={img}
+                                alt={`${title} preview`}
+                                className="fp-card__thumb-img"
+                                loading="lazy"
+                                width="640"
+                                height="360"
+                              />
+                              <div className="fp-card__thumb-overlay" />
+                            </a>
+                          ) : (
+                            <Link href={`/projects/${slug}`}>
+                              <img
+                                src={img}
+                                alt={`${title} preview screenshot`}
+                                className="fp-card__thumb-img"
+                                loading="lazy"
+                                width="640"
+                                height="360"
+                              />
+                              <div className="fp-card__thumb-overlay" />
+                            </Link>
+                          )}
 
                           {/* Primary category badge */}
                           <span className="fp-card__badge">{categoryBadge}</span>
@@ -445,18 +467,35 @@ export default function FeaturedProjects() {
                         <div className="fp-card__content">
                           <div className="fp-card__title-row">
                             <h2 className="fp-card__title">
-                              <Link
-                                href={`/projects/${slug}`}
-                                className="fp-card__link"
-                                title={`View ${title} details, README and specs`}
-                              >
-                                <span>{title}</span>
-                                <ArrowRight
-                                  size={15}
-                                  className="fp-card__ext-icon"
-                                  aria-hidden="true"
-                                />
-                              </Link>
+                              {isExternal ? (
+                                <a
+                                  href={externalHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="fp-card__link"
+                                  title={`Open ${title} on GitHub`}
+                                >
+                                  <span>{title}</span>
+                                  <ExternalLink
+                                    size={14}
+                                    className="fp-card__ext-icon"
+                                    aria-hidden="true"
+                                  />
+                                </a>
+                              ) : (
+                                <Link
+                                  href={`/projects/${slug}`}
+                                  className="fp-card__link"
+                                  title={`View ${title} details, README and specs`}
+                                >
+                                  <span>{title}</span>
+                                  <ArrowRight
+                                    size={15}
+                                    className="fp-card__ext-icon"
+                                    aria-hidden="true"
+                                  />
+                                </Link>
+                              )}
                             </h2>
                           </div>
 
@@ -475,15 +514,29 @@ export default function FeaturedProjects() {
 
                           {/* Action Buttons: Details + Live Demo + GitHub Source */}
                           <div className="fp-card__actions">
-                            <Link
-                              href={`/projects/${slug}`}
-                              className="fp-card__details-btn"
-                              aria-label={`View details and README for ${title}`}
-                              title="View README, architecture, and live specs"
-                            >
-                              <span>Details</span>
-                              <ArrowRight size={13} aria-hidden="true" />
-                            </Link>
+                            {isExternal ? (
+                              <a
+                                href={externalHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="fp-card__details-btn"
+                                aria-label={`Open ${title} repository`}
+                                title="Open the team repository"
+                              >
+                                <span>Open Repo</span>
+                                <ExternalLink size={13} aria-hidden="true" />
+                              </a>
+                            ) : (
+                              <Link
+                                href={`/projects/${slug}`}
+                                className="fp-card__details-btn"
+                                aria-label={`View details and README for ${title}`}
+                                title="View README, architecture, and live specs"
+                              >
+                                <span>Details</span>
+                                <ArrowRight size={13} aria-hidden="true" />
+                              </Link>
+                            )}
 
                             {demoUrl && (
                               <a

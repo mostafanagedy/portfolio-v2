@@ -44,6 +44,19 @@ export interface ProjectCurationRule {
 }
 
 export const PROJECTS_CURATION: Record<string, ProjectCurationRule> = {
+  // NeGo Multi-vendor Commerce Platform
+  NeGo_App: {
+    featured: true,
+    visible: true,
+    displayOrder: 2,
+    customTitle: "NeGo",
+    customSlug: "nego",
+    customDescription:
+      "Multi-vendor commerce platform with JWT authentication, role-based access control and complete product and order workflows for buyers and sellers.",
+    customTags: ["React", "Node.js", "Express", "MongoDB", "JWT"],
+    categories: ["Full Stack", "E-commerce"],
+  },
+
   // Amazon E-commerce Platform
   "AmazonEcommerce-main": {
     featured: true,

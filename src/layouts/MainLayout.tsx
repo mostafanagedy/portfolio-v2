@@ -15,7 +15,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isContact = pathname === "/contact";
-  const isFixedViewport = isHome || isContact;
+  const isFixedViewport = isContact;
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [mounted, setMounted] = useState(false);
 
@@ -59,10 +59,6 @@ export default function MainLayout({ children }: MainLayoutProps) {
     if (isFixedViewport) {
       document.documentElement.classList.add("no-scroll-fixed");
       document.body.classList.add("no-scroll-fixed");
-      if (isHome) {
-        document.documentElement.classList.add("no-scroll-home");
-        document.body.classList.add("no-scroll-home");
-      }
       if (isContact) {
         document.documentElement.classList.add("no-scroll-contact");
         document.body.classList.add("no-scroll-contact");

@@ -53,7 +53,7 @@ export default function ProfileSidebar() {
           <div className="sidebar-row__icon-box">
             <BrandIcons.LinkedIn size={16} />
           </div>
-          <span className="sidebar-row__text">/in/mostafa-nagdey/</span>
+          <span className="sidebar-row__text">/in/mostafanagedy/</span>
           <ExternalLink size={13} className="sidebar-row__arrow" />
         </a>
 

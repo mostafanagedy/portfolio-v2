@@ -97,10 +97,6 @@ export default function CertificatesPage() {
             Home
           </Link>
           <span className="certs-breadcrumb__sep">/</span>
-          <Link href="/about" className="certs-breadcrumb__link">
-            About
-          </Link>
-          <span className="certs-breadcrumb__sep">/</span>
           <span className="certs-breadcrumb__current" aria-current="page">
             Certificates
           </span>

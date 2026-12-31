@@ -10,7 +10,6 @@ import {
   Briefcase,
   Award,
   Download,
-  AlertCircle,
   Eye,
 } from "lucide-react";
 import CvModal from "./CvModal";
@@ -27,7 +26,7 @@ const cards = [
     icon: GraduationCap,
     label: "EDUCATION",
     title: "Sohag University",
-    subtitle: "Computer Science - 2023",
+    subtitle: "BSc Mathematics - 2023",
   },
   {
     icon: MapPin,
@@ -44,21 +43,7 @@ const cards = [
 ];
 
 export default function About() {
-  const [cvNotice, setCvNotice] = useState(false);
   const [isCvModalOpen, setIsCvModalOpen] = useState(false);
-
-  const handleCvClick = async (e: React.MouseEvent<HTMLAnchorElement>) => {
-    try {
-      const res = await fetch("/Mostafa-Nagdy-CV.pdf", { method: "HEAD" });
-      if (!res.ok) {
-        e.preventDefault();
-        setCvNotice(true);
-        setTimeout(() => setCvNotice(false), 5500);
-      }
-    } catch {
-      // If network fails or HEAD isn't permitted, let default browser download proceed
-    }
-  };
 
   return (
     <section id="about" className="section about-section" aria-label="About Mostafa Nagedy">
@@ -126,7 +111,6 @@ export default function About() {
                     href="/Mostafa-Nagdy-CV.pdf"
                     download="Mostafa-Nagdy-CV.pdf"
                     className="about__cv-quick-download"
-                    onClick={handleCvClick}
                     aria-label="Download Mostafa Nagedy CV (PDF)"
                     title="Download CV (PDF) directly"
                   >
@@ -135,16 +119,6 @@ export default function About() {
                 </div>
               </div>
 
-              {/* Informative notice if CV file has not been uploaded yet */}
-              {cvNotice && (
-                <div className="about__cv-notice" role="status" aria-live="polite">
-                  <AlertCircle size={15} />
-                  <span>
-                    To enable instant download, place your real CV at:{" "}
-                    <code>public/Mostafa-Nagdy-CV.pdf</code>
-                  </span>
-                </div>
-              )}
             </div>
 
             {/* 4 Compact Information Cards (2x2 Grid) */}
@@ -178,7 +152,8 @@ export default function About() {
                   src="/images/profile-standing-dark.jpg"
                   alt="Mostafa Nagedy (مصطفى نجدي) — MERN Stack Developer"
                   className="about__portrait-img about__portrait-img--dark"
-                  loading="eager"
+                  loading="lazy"
+                  decoding="async"
                   width="440"
                   height="580"
                 />
@@ -186,6 +161,7 @@ export default function About() {
                   src="/images/profile-standing-light.jpg"
                   alt="Mostafa Nagedy (مصطفى نجدي) — Full Stack Developer"
                   className="about__portrait-img about__portrait-img--light"
+                  decoding="async"
                   loading="eager"
                   width="440"
                   height="580"

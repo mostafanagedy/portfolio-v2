@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, Download, ExternalLink } from "lucide-react";
 import { BrandIcons } from "./TechIcons";
 import "./Hero.css";
 
@@ -35,7 +35,7 @@ export default function Hero({ onViewProjects, onContact }: HeroProps) {
           >
             <span className="hero__name-primary">Mostafa</span>{" "}
             <span className="hero__name-accent">Nagedy</span>
-            <span className="sr-only"> | مصطفى نجدي (Mostafa Nagedy) - Full Stack &amp; MERN Stack Developer</span>
+            <span className="sr-only">, Full Stack Developer, Giza, Egypt</span>
           </h1>
 
           <p
@@ -83,6 +83,15 @@ export default function Hero({ onViewProjects, onContact }: HeroProps) {
               <span>Let's Connect</span>
               <ExternalLink size={15} />
             </Link>
+            <a
+              href="/Mostafa-Nagdy-CV.pdf"
+              download="Mostafa-Nagedy-CV.pdf"
+              className="btn btn--secondary hero__btn-secondary hero__btn-cv"
+              aria-label="Download Mostafa Nagedy's CV as a PDF"
+            >
+              <span>Download CV</span>
+              <Download size={15} aria-hidden="true" />
+            </a>
           </div>
 
           {/* Desktop Technology Highlights Row */}
@@ -154,6 +163,15 @@ export default function Hero({ onViewProjects, onContact }: HeroProps) {
                 <span>Let's Connect</span>
                 <ExternalLink size={13} />
               </Link>
+              <a
+                href="/Mostafa-Nagdy-CV.pdf"
+                download="Mostafa-Nagedy-CV.pdf"
+                className="btn btn--secondary hero__btn-secondary hero__btn-secondary--mobile hero__btn-cv"
+                aria-label="Download Mostafa Nagedy's CV as a PDF"
+              >
+                <span>CV</span>
+                <Download size={13} aria-hidden="true" />
+              </a>
             </div>
 
             {/* Mobile Technology Highlights Row */}
