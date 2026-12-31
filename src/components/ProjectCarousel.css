@@ -226,6 +226,15 @@
   color: rgba(247, 248, 250, 0.82);
 }
 
+/* On a phone a neighbour card is mostly off screen, so its label would be
+   cut mid-word at the card edge. Below the deck breakpoint the neighbours are
+   deliberately wordless and the active card carries the name. */
+@media (max-width: 700px) {
+  .pcarousel__card-title--edge {
+    visibility: hidden;
+  }
+}
+
 .pcarousel__card-desc {
   margin: 0 0 10px;
   font-size: 0.8rem;
