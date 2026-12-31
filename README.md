@@ -1,8 +1,8 @@
 <div align="center">
 
-  <img src="public/images/mostafa-logo.png" alt="Mostafa Nagdy Logo" width="80" height="80" />
+  <img src="public/images/mostafa-logo.png" alt="Mostafa Nagedy Logo" width="80" height="80" />
 
-  # Mostafa Nagdy — Developer Portfolio v2
+  # Mostafa Nagedy — Developer Portfolio v2
 
   <p align="center">
     <strong>A modern, high-performance personal developer portfolio built with Next.js 15, React 19, and TypeScript.</strong>
@@ -27,7 +27,7 @@
 
 ## 🌟 Overview
 
-Welcome to the repository of **Mostafa Nagdy's** personal developer portfolio (Version 2). Designed from the ground up to deliver a clean, fast, and cinematic user experience, this portfolio showcases full-stack web applications, frontend UI/UX designs, technical competencies, and verified professional channels.
+Welcome to the repository of **Mostafa Nagedy's** personal developer portfolio (Version 2). Designed from the ground up to deliver a clean, fast, and cinematic user experience, this portfolio showcases full-stack web applications, frontend UI/UX designs, technical competencies, and verified professional channels.
 
 Built on **Next.js 15 App Router** with **React 19**, it achieves blazing-fast page load times, 100% static page generation (SSG), seamless client-side page transitions, and a custom-engineered dual-theme engine.
 
@@ -190,5 +190,5 @@ npm run start
 This project is open-source and available under the [MIT License](LICENSE).
 
 <div align="center">
-  <sub>Built with ❤️ by Mostafa Nagdy — Turning ideas into real world applications.</sub>
+  <sub>Built with ❤️ by Mostafa Nagedy — Turning ideas into real world applications.</sub>
 </div>
