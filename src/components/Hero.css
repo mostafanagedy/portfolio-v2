@@ -460,3 +460,12 @@
     margin-bottom: 0;
   }
 }
+
+/* Phone: the mobile CTAs were stuck at opacity 0 when the entrance animation
+   did not run, which left an empty block between the portrait and the badge. */
+@media (max-width: 700px) {
+  .hero__ctas--mob {
+    opacity: 1;
+    animation: none;
+  }
+}
