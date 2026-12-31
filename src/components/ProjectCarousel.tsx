@@ -186,14 +186,24 @@ export default function ProjectCarousel() {
                   />
                 </div>
                 <div className="pcarousel__body">
-                  <h3 className="pcarousel__card-title">{project.title}</h3>
-                  <ul className="pcarousel__tags" aria-label="Stack">
-                    {project.tags.slice(0, 4).map((tag) => (
-                      <li key={tag} className="pcarousel__tag">
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
+                  {/* A neighbour card is only partly visible, so its label is
+                      pushed to the exposed edge and never wraps into the card
+                      in front of it. */}
+                  <h3
+                    className={`pcarousel__card-title${isActive ? "" : " pcarousel__card-title--edge"}`}
+                    style={isActive ? undefined : { textAlign: clamped > 0 ? "right" : "left" }}
+                  >
+                    {project.title}
+                  </h3>
+                  {isActive && (
+                    <ul className="pcarousel__tags" aria-label="Stack">
+                      {project.tags.slice(0, 4).map((tag) => (
+                        <li key={tag} className="pcarousel__tag">
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {/* Body copy belongs to the card facing the viewer only: a
                       neighbour showing a paragraph reads as clipped text behind
                       the active card, not as depth. */}
