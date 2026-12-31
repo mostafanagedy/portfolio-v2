@@ -218,6 +218,14 @@
   color: #f7f8fa;
 }
 
+/* Neighbour labels stay on the visible strip of their card. */
+.pcarousel__card-title--edge {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(247, 248, 250, 0.82);
+}
+
 .pcarousel__card-desc {
   margin: 0 0 10px;
   font-size: 0.8rem;
