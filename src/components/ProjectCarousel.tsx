@@ -13,7 +13,7 @@ export default function ProjectCarousel() {
   const [index, setIndex] = useState(0);
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
-  const drag = useRef({ startX: 0, startY: 0, active: false, locked: false });
+  const drag = useRef({ startX: 0, startY: 0, dx: 0, active: false, locked: false });
   const deckRef = useRef<HTMLDivElement | null>(null);
 
   const count = DECK.length;
@@ -53,7 +53,13 @@ export default function ProjectCarousel() {
   // scrolls the page on a phone.
   const onPointerDown = (event: React.PointerEvent) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
-    drag.current = { startX: event.clientX, startY: event.clientY, active: true, locked: false };
+    drag.current = {
+      startX: event.clientX,
+      startY: event.clientY,
+      dx: 0,
+      active: true,
+      locked: false,
+    };
     setIsDragging(true);
   };
 
@@ -75,13 +81,18 @@ export default function ProjectCarousel() {
     }
 
     const limit = 160;
-    setDragX(Math.max(-limit, Math.min(limit, dx)));
+    const clamped = Math.max(-limit, Math.min(limit, dx));
+    // Keep the distance in the ref too: the pointerup handler must not depend
+    // on a state update having landed first, or a fast flick reads as zero.
+    drag.current.dx = clamped;
+    setDragX(clamped);
   };
 
   const endDrag = () => {
     if (!drag.current.active) return;
     drag.current.active = false;
-    const travelled = dragX;
+    const travelled = drag.current.dx;
+    drag.current.dx = 0;
     setIsDragging(false);
     setDragX(0);
     if (Math.abs(travelled) > 44) step(travelled < 0 ? 1 : -1);
