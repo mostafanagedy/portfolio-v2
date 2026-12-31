@@ -193,13 +193,14 @@
 }
 
 @media (max-width: 600px) {
+  /* Keep the three stats on one row on a phone; the detail sits behind "More" */
   .stats-panel__items {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
   }
 
   .stats-panel__item:nth-child(3) {
-    grid-column: span 2;
+    grid-column: auto;
   }
 
   .stats-panel__script {

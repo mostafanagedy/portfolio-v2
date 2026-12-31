@@ -483,3 +483,19 @@
     gap: 10px;
   }
 }
+
+/* Phone: the tech row under the CTAs never animated in, so it left a dead
+   band between the CV button and the badge. Show it on tablets, drop it on
+   phones where the subtitle already names the stack. */
+@media (max-width: 960px) {
+  .hero__tech--mobile {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .hero__tech--mobile {
+    display: none;
+  }
+}
