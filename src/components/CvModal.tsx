@@ -167,7 +167,7 @@ export default function CvModal({
           ) : (
             <iframe
               src={`${cvUrl}#toolbar=0&navpanes=0`}
-              title="Mostafa Nagdy Curriculum Vitae Preview"
+              title="Mostafa Nagedy Curriculum Vitae Preview"
               className="cv-modal-frame"
             />
           )}

@@ -35,7 +35,7 @@ export default function Hero({ onViewProjects, onContact }: HeroProps) {
           >
             <span className="hero__name-primary">Mostafa</span>{" "}
             <span className="hero__name-accent">Nagedy</span>
-            <span className="sr-only"> | مصطفى نجدي (Mostafa Nagdy) - Full Stack &amp; MERN Stack Developer</span>
+            <span className="sr-only"> | مصطفى نجدي (Mostafa Nagedy) - Full Stack &amp; MERN Stack Developer</span>
           </h1>
 
           <p

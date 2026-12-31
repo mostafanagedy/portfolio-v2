@@ -14,7 +14,7 @@ export default function Footer() {
             <Zap size={16} className="footer__icon-zap" />
             <span className="footer__phrase">Turning ideas into real world applications</span>
             <span className="footer__arrow">→</span>
-            <span className="footer__author">Mostafa Nagdy</span>
+            <span className="footer__author">Mostafa Nagedy</span>
           </div>
 
           {/* Far Right: Signature */}
