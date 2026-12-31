@@ -1170,3 +1170,75 @@
     align-items: flex-start;
   }
 }
+
+/* ========================================================
+   Mobile overflow fixes: nothing may extend past the viewport
+   ======================================================== */
+@media (max-width: 768px) {
+  .pd-dashboard-grid,
+  .pd-sidebar-col,
+  .pd-related-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .pd-main-col,
+  .pd-sidebar-col,
+  .pd-side-card,
+  .pd-related-card,
+  .pd-specs-list,
+  .pd-header-card,
+  .pd-preview-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .pd-spec-row {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+
+  .pd-spec-value {
+    margin-left: auto;
+    max-width: 100%;
+    text-align: right;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .pd-tech-tags {
+    max-width: 100%;
+  }
+
+  .pd-tech-pill {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .pd-related-card-footer,
+  .pd-side-buttons {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pd-related-card-footer > * {
+    min-width: 0;
+  }
+
+  .pd-desc,
+  .pd-related-card-desc {
+    overflow-wrap: anywhere;
+  }
+
+  pre,
+  .pd-fallback-term-body,
+  .pd-preview-box {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* keep the last content clear of the fixed mobile nav */
+  .pd-container {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
