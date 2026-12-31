@@ -1,7 +1,9 @@
 "use client";
 
 import React from "react";
+import { Mail, MessageCircle, Linkedin, Github } from "lucide-react";
 import Hero from "../components/Hero";
+import { socialLinks } from "../data/socialLinks";
 import StatsPanel from "../components/StatsPanel";
 import ProfileSidebar from "../components/ProfileSidebar";
 import ProjectCarousel from "../components/ProjectCarousel";
@@ -19,6 +21,32 @@ export default function HomePage() {
           <div className="hero-main-area">
             <Hero />
           </div>
+
+          {/* Phone-only availability badge, kept next to the hero */}
+          <div className="home-mobile-badge">
+            <span className="home-mobile-badge__dot" aria-hidden="true" />
+            Open to Opportunities
+          </div>
+
+          {/* Phone-only contact strip: the full sidebar lives on /contact */}
+          <nav className="home-contact-row" aria-label="Contact links">
+            <a className="home-contact-row__item" href={`mailto:${socialLinks.email}`}>
+              <Mail size={15} aria-hidden="true" />
+              <span>Email</span>
+            </a>
+            <a className="home-contact-row__item" href={socialLinks.whatsapp} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={15} aria-hidden="true" />
+              <span>WhatsApp</span>
+            </a>
+            <a className="home-contact-row__item" href={socialLinks.linkedin} target="_blank" rel="noopener noreferrer">
+              <Linkedin size={15} aria-hidden="true" />
+              <span>LinkedIn</span>
+            </a>
+            <a className="home-contact-row__item" href={socialLinks.github} target="_blank" rel="noopener noreferrer">
+              <Github size={15} aria-hidden="true" />
+              <span>GitHub</span>
+            </a>
+          </nav>
 
           {/* Desktop & Mobile Quick-Access Sidebar */}
           <div className="hero-sidebar-area">
