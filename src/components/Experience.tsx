@@ -3,6 +3,30 @@ import "./Experience.css";
 
 const timeline = [
   {
+    icon: Briefcase,
+    period: "Dec 2025 – Sep 2026",
+    title: "Full Stack Developer",
+    org: "Digilians",
+    type: "work",
+    details: [
+      "Built full-stack product features with React, Node.js, Express and MongoDB in a collaborative team.",
+      "Designed and implemented REST APIs for authentication, users, products, orders and core business operations.",
+      "Implemented JWT authentication, protected routes, password hashing and role-based access control (RBAC).",
+      "Designed MongoDB schemas and Mongoose models, and worked with Git, Docker and CI/CD in the delivery workflow.",
+    ],
+  },
+  {
+    icon: Briefcase,
+    period: "Sep 2026 – Nov 2026",
+    title: "Trainee, Smart Forms",
+    org: "Egyptian Ministry of Justice",
+    type: "work",
+    details: [
+      "Contributed to the Smart Forms project, known as the Judge's Archive.",
+      "The project digitises judges' case archives and ministry forms, replacing paper workflows with structured digital ones.",
+    ],
+  },
+  {
     icon: Code,
     period: "2022 – Present",
     title: "MERN Stack Developer",
@@ -43,13 +67,13 @@ const timeline = [
   {
     icon: GraduationCap,
     period: "2019 – 2023",
-    title: "Bachelor's Degree",
+    title: "BSc Mathematics",
     org: "Sohag University, Egypt",
     type: "education",
     details: [
-      "Graduated 2023",
-      "Built a solid foundation in computer science fundamentals",
-      "Developed strong problem-solving skills applied to web development",
+      "Graduated 2023 with a grade of Excellent",
+      "Mathematics: logic, statistics and problem solving, now applied to software",
+      "Graduation project: MediMind, an AI-powered medication adherence platform",
     ],
   },
 ];

@@ -1,18 +1,17 @@
 "use client";
 
 import React, { useState } from "react";
-import { 
-  Mail, 
-  Send, 
-  CheckCircle2, 
-  Copy, 
-  MapPin, 
-  Share2, 
+import {
+  Mail,
+  Phone,
+  CheckCircle2,
+  Send,
+  Copy,
+  MapPin,
+  Share2,
   Network,
-  ExternalLink, 
-  User, 
-  MessageSquare,
-  AlertCircle
+  ExternalLink,
+  Download,
 } from "lucide-react";
 import { LinkedInIcon, GitHubIcon } from "./Icons";
 import { BrandIcons } from "./TechIcons";
@@ -21,47 +20,11 @@ import "./Contact.css";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(socialLinks.email);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
-  };
-
-  const validateForm = () => {
-    const errs: { name?: string; email?: string; message?: string } = {};
-    if (!formData.name.trim()) {
-      errs.name = "Please enter your name";
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!formData.email.trim()) {
-      errs.email = "Please enter your email";
-    } else if (!emailRegex.test(formData.email.trim())) {
-      errs.email = "Please enter a valid email address";
-    }
-    if (!formData.message.trim()) {
-      errs.message = "Please write a message";
-    }
-    setErrors(errs);
-    return Object.keys(errs).length === 0;
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validateForm()) return;
-
-    // Launch user's default email client with pre-populated message
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${formData.name}`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
-    const mailtoUrl = `mailto:${socialLinks.email}?subject=${subject}&body=${body}`;
-    window.location.href = mailtoUrl;
-
-    setSubmitted(true);
   };
 
   return (
@@ -277,141 +240,84 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Right Column: Contact Form Card (~40%) */}
+          {/* Right Column: Direct contact, no form */}
           <div className="contact__form-container">
             <div className="contact__form-header">
               <div className="contact__form-eyebrow">
                 <Send size={14} className="text-primary" aria-hidden="true" />
-                <span>SEND A MESSAGE</span>
+                <span>DIRECT CONTACT</span>
               </div>
-              <h2 className="contact__form-title">Get In Touch</h2>
+              <h2 className="contact__form-title">Hiring? Say hello.</h2>
               <p className="contact__form-subtitle">
-                Fill out the form below and I'll get back to you as soon as possible.
+                Email or WhatsApp reaches me fastest. I reply the same day.
               </p>
             </div>
 
-            {submitted ? (
-              <div className="contact__success" role="alert">
-                <div className="contact__success-icon">
-                  <CheckCircle2 size={36} className="text-primary" />
+            <ul className="contact__direct-list">
+              <li className="contact__direct-item">
+                <div className="contact__icon-box" aria-hidden="true">
+                  <Mail size={17} />
                 </div>
-                <h3>Message Ready to Send!</h3>
-                <p>
-                  Your default email client has been opened with your message addressed to{" "}
-                  <strong>{socialLinks.email}</strong>.
-                </p>
-                <div className="contact__success-note">
-                  <p>
-                    <em>Note: To connect an automated backend server without opening a mail client, configure an email provider (such as Resend or EmailJS).</em>
-                  </p>
+                <div>
+                  <span className="contact__direct-label">Email</span>
+                  <a href={`mailto:${socialLinks.email}`} className="contact__direct-value">
+                    {socialLinks.email}
+                  </a>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setFormData({ name: "", email: "", message: "" });
-                  }}
-                  className="btn btn--primary contact__reset-btn"
-                >
-                  <span>Send Another Message</span>
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="contact__form" noValidate>
-                {/* Name Field */}
-                <div className={`form-group ${errors.name ? "form-group--error" : ""}`}>
-                  <label htmlFor="contact-name">
-                    <User size={13} className="form-label-icon text-primary" aria-hidden="true" />
-                    <span>Your Name</span>
-                  </label>
-                  <div className="form-input-wrapper">
-                    <User size={15} className="form-input-icon" aria-hidden="true" />
-                    <input
-                      id="contact-name"
-                      type="text"
-                      placeholder="e.g. Sarah Jenkins"
-                      value={formData.name}
-                      onChange={(e) => {
-                        setFormData({ ...formData, name: e.target.value });
-                        if (errors.name) setErrors({ ...errors, name: undefined });
-                      }}
-                      className="form-input"
-                      aria-required="true"
-                      aria-invalid={!!errors.name}
-                    />
-                  </div>
-                  {errors.name && (
-                    <span className="form-error-msg">
-                      <AlertCircle size={12} aria-hidden="true" />
-                      {errors.name}
-                    </span>
-                  )}
+              </li>
+              <li className="contact__direct-item">
+                <div className="contact__icon-box" aria-hidden="true">
+                  <Phone size={17} />
                 </div>
+                <div>
+                  <span className="contact__direct-label">Phone</span>
+                  <a href={`tel:${socialLinks.phoneIntl}`} className="contact__direct-value">
+                    {socialLinks.phoneDisplay}
+                  </a>
+                </div>
+              </li>
+              <li className="contact__direct-item">
+                <div className="contact__icon-box contact__icon-box--whatsapp" aria-hidden="true">
+                  <BrandIcons.WhatsApp size={17} />
+                </div>
+                <div>
+                  <span className="contact__direct-label">WhatsApp</span>
+                  <a
+                    href={socialLinks.whatsapp}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact__direct-value"
+                  >
+                    Chat now
+                  </a>
+                </div>
+              </li>
+              <li className="contact__direct-item">
+                <div className="contact__icon-box" aria-hidden="true">
+                  <GitHubIcon size={17} />
+                </div>
+                <div>
+                  <span className="contact__direct-label">GitHub</span>
+                  <a
+                    href={socialLinks.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact__direct-value"
+                  >
+                    github.com/mostafanagedy
+                  </a>
+                </div>
+              </li>
+            </ul>
 
-                {/* Email Field */}
-                <div className={`form-group ${errors.email ? "form-group--error" : ""}`}>
-                  <label htmlFor="contact-email">
-                    <Mail size={13} className="form-label-icon text-primary" aria-hidden="true" />
-                    <span>Your Email</span>
-                  </label>
-                  <div className="form-input-wrapper">
-                    <Mail size={15} className="form-input-icon" aria-hidden="true" />
-                    <input
-                      id="contact-email"
-                      type="email"
-                      placeholder="e.g. sarah@example.com"
-                      value={formData.email}
-                      onChange={(e) => {
-                        setFormData({ ...formData, email: e.target.value });
-                        if (errors.email) setErrors({ ...errors, email: undefined });
-                      }}
-                      className="form-input"
-                      aria-required="true"
-                      aria-invalid={!!errors.email}
-                    />
-                  </div>
-                  {errors.email && (
-                    <span className="form-error-msg">
-                      <AlertCircle size={12} aria-hidden="true" />
-                      {errors.email}
-                    </span>
-                  )}
-                </div>
-
-                {/* Message Field */}
-                <div className={`form-group ${errors.message ? "form-group--error" : ""}`}>
-                  <label htmlFor="contact-message">
-                    <MessageSquare size={13} className="form-label-icon text-primary" aria-hidden="true" />
-                    <span>Message</span>
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    rows={4}
-                    placeholder="Describe your project, timeline, or inquiry..."
-                    value={formData.message}
-                    onChange={(e) => {
-                      setFormData({ ...formData, message: e.target.value });
-                      if (errors.message) setErrors({ ...errors, message: undefined });
-                    }}
-                    className="form-textarea"
-                    aria-required="true"
-                    aria-invalid={!!errors.message}
-                  />
-                  {errors.message && (
-                    <span className="form-error-msg">
-                      <AlertCircle size={12} aria-hidden="true" />
-                      {errors.message}
-                    </span>
-                  )}
-                </div>
-
-                {/* Full-width Orange Submit Button */}
-                <button type="submit" className="contact__submit-btn">
-                  <Send size={16} aria-hidden="true" />
-                  <span>Send Message</span>
-                </button>
-              </form>
-            )}
+            <a
+              href="/Mostafa-Nagdy-CV.pdf"
+              download="Mostafa-Nagedy-CV.pdf"
+              className="btn btn--primary contact__cv-btn"
+            >
+              <Download size={16} aria-hidden="true" />
+              <span>Download CV</span>
+            </a>
           </div>
         </div>
       </div>

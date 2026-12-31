@@ -90,7 +90,8 @@
     overflow: hidden !important;
   }
 
-  .portfolio-app-shell--home,
+  /* Contact stays a single locked screen. Home scrolls: the project deck sits
+     below the hero. */
   .portfolio-app-shell--contact {
     height: 100vh;
     max-height: 100vh;
@@ -102,13 +103,15 @@
     flex: 1;
     min-height: 0;
     padding-top: 64px;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: stretch;
   }
 
-  .portfolio-app-shell--home .page-transition-container,
+  .portfolio-app-shell--contact .portfolio-main-outlet {
+    overflow: hidden;
+  }
+
   .portfolio-app-shell--contact .page-transition-container {
     height: 100%;
     min-height: 0;

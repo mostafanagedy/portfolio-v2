@@ -1,9 +1,11 @@
 export const socialLinks = {
   email: "mostafamagednagedy@gmail.com",
   phone: "01015887140",
+  phoneIntl: "+201015887140",
+  phoneDisplay: "+20 101 588 7140",
   whatsapp: "https://wa.me/201015887140",
   whatsappDisplay: "@Nagedy",
-  linkedin: "https://www.linkedin.com/in/mostafa-nagdey/",
+  linkedin: "https://www.linkedin.com/in/mostafanagedy/",
   github: "https://github.com/mostafanagedy",
   devto: "https://dev.to/mostafanagedy",
   tiktok: "https://www.tiktok.com/@mostafanagedy1?lang=en",
