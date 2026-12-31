@@ -285,6 +285,21 @@
   display: none;
 }
 
+/* The long focus line only fits a wide card; the phone row uses the short form */
+.stats-panel__val--short {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .stats-panel__val--long {
+    display: none;
+  }
+
+  .stats-panel__val--short {
+    display: inline;
+  }
+}
+
 @media (max-width: 700px) {
   .stats-panel__card {
     padding: 10px 12px;
