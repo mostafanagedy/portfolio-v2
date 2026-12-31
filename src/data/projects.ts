@@ -103,4 +103,36 @@ export const projects: Project[] = [
     tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     featured: true,
   },
+  {
+    id: 6,
+    title: "Asas",
+    slug: "asas",
+    repoName: "Asas",
+    description:
+      "Arabic-first RTL storefront for an interior design studio: hero slider, product grid and cart UI. A front-end build with placeholder copy, no backend behind the cart.",
+    url: "https://mostafanagedy.github.io/Asas/",
+    github: "https://github.com/mostafanagedy/Asas",
+    image: "/images/project-asas.webp",
+    imageAlt:
+      "The Asas storefront home page: Arabic right-to-left layout with a hero chair image and navigation",
+    categories: ["Frontend"],
+    tags: ["HTML", "CSS", "JavaScript", "RTL"],
+    featured: true,
+  },
+  {
+    id: 7,
+    title: "Restaurantly",
+    slug: "restaurantly",
+    repoName: "restaurantly",
+    description:
+      "Restaurant landing page on the Restaurantly template: hero, menu, chefs, gallery and a booking call to action, with an English/Arabic toggle. Template-based, not client work.",
+    url: "https://mostafanagedy.github.io/restaurantly/",
+    github: "https://github.com/mostafanagedy/restaurantly",
+    image: "/images/project-restaurantly.webp",
+    imageAlt:
+      "The Restaurantly home page: full-width photo of a plated dish with the Welcome to Restaurantly hero text and booking buttons",
+    categories: ["Frontend"],
+    tags: ["HTML", "CSS", "Bootstrap", "JavaScript"],
+    featured: true,
+  },
 ];
