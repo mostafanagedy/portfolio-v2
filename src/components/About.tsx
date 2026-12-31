@@ -61,7 +61,7 @@ export default function About() {
   };
 
   return (
-    <section id="about" className="section about-section" aria-label="About Mostafa Nagdy">
+    <section id="about" className="section about-section" aria-label="About Mostafa Nagedy">
       <div className="container about-container">
         {/* Two-Column Hero Layout */}
         <div className="about__layout">
@@ -116,7 +116,7 @@ export default function About() {
                     type="button"
                     className="btn about__cta-btn about__cta-btn--secondary about__cta-btn--cv"
                     onClick={() => setIsCvModalOpen(true)}
-                    aria-label="Preview Mostafa Nagdy CV online"
+                    aria-label="Preview Mostafa Nagedy CV online"
                     title="Preview CV online"
                   >
                     <Eye size={16} aria-hidden="true" />
@@ -127,7 +127,7 @@ export default function About() {
                     download="Mostafa-Nagdy-CV.pdf"
                     className="about__cv-quick-download"
                     onClick={handleCvClick}
-                    aria-label="Download Mostafa Nagdy CV (PDF)"
+                    aria-label="Download Mostafa Nagedy CV (PDF)"
                     title="Download CV (PDF) directly"
                   >
                     <Download size={14} aria-hidden="true" />
@@ -205,8 +205,8 @@ export default function About() {
             </blockquote>
           </div>
 
-          <div className="about__signature" aria-label="Handwritten signature: Mostafa Nagdy">
-            <span className="about__signature-text">Mostafa Nagdy</span>
+          <div className="about__signature" aria-label="Handwritten signature: Mostafa Nagedy">
+            <span className="about__signature-text">Mostafa Nagedy</span>
             <span className="about__signature-underline" aria-hidden="true" />
           </div>
         </div>

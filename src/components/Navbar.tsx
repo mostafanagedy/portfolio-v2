@@ -65,11 +65,11 @@ export default function Navbar({ theme, onThemeToggle }: NavbarProps) {
         <Link
           href="/"
           className="navbar__brand"
-          aria-label="Mostafa Nagdy — Return to Home"
+          aria-label="Mostafa Nagedy — Return to Home"
           onClick={() => setMenuOpen(false)}
         >
           <NajdiLogo width={40} height={40} className="najdi-logo__icon" />
-          <span className="navbar__name">Mostafa Nagdy</span>
+          <span className="navbar__name">Mostafa Nagedy</span>
         </Link>
 
         {/* Desktop Nav */}

@@ -65,7 +65,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section contact-section" aria-label="Contact and hire Mostafa Nagdy">
+    <section id="contact" className="section contact-section" aria-label="Contact and hire Mostafa Nagedy">
       <div className="container contact-container">
         {/* Header with Accent Label, Title, Accent Bar, Subtitle */}
         <div className="section__header contact-header">
