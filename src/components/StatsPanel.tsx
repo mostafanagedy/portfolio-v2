@@ -29,6 +29,7 @@ export default function StatsPanel() {
   const [displayViews, setDisplayViews] = useState<number>(0);
   const [displayFollowers, setDisplayFollowers] = useState<number>(0);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [statsExpanded, setStatsExpanded] = React.useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -97,7 +98,10 @@ export default function StatsPanel() {
   const followersCountString = isLoaded ? `${displayFollowers}+` : stats.formattedFollowers;
 
   return (
-    <div className="stats-panel" aria-label="Professional stats and availability">
+    <div
+      className={`stats-panel${statsExpanded ? " stats-panel--expanded" : ""}`}
+      aria-label="Professional stats and availability"
+    >
       <div className="stats-panel__card">
         {/* Stats list */}
         <div className="stats-panel__items">
@@ -157,6 +161,23 @@ export default function StatsPanel() {
         <div className="stats-panel__opportunity">
           <span className="stats-panel__script">Open to Opportunities</span>
         </div>
+
+        {/* Phone only: keep the panel short, let people open the detail */}
+        <button
+          type="button"
+          className="stats-panel__toggle"
+          onClick={() => setStatsExpanded((value) => !value)}
+          aria-expanded={statsExpanded}
+        >
+          {statsExpanded ? "Less" : "More"}
+        </button>
+      </div>
+
+      {/* Phone only: one door to the rest of his profiles */}
+      <a className="stats-panel__socials" href="/contact">
+        All my social profiles
+        <span aria-hidden="true">→</span>
+      </a>
       </div>
     </div>
   );
