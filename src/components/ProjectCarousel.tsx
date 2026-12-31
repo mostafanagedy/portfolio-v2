@@ -162,7 +162,12 @@ export default function ProjectCarousel() {
           style={{ transform: `translateX(${dragX}px)` }}
         >
           {DECK.map((project, i) => {
-            const rel = i - index;
+            // The deck is a ring, not a row: the card before the first is the
+            // last one, and the card after the last is the first, so neither
+            // end is a dead end and the turn keeps its direction.
+            let rel = i - index;
+            if (rel > count / 2) rel -= count;
+            else if (rel < -count / 2) rel += count;
             const clamped = Math.max(-VISIBLE_SIDE, Math.min(VISIBLE_SIDE, rel));
             const abs = Math.abs(clamped);
             const isActive = rel === 0;
