@@ -191,19 +191,21 @@
   opacity: 0.5;
 }
 
+/* The card surface is dark in both themes, so its text colours are fixed
+   rather than inherited from the page theme. */
 .pcarousel__card-title {
   margin: 0 0 6px;
   font-size: 1.02rem;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--color-text, #f5f6f8);
+  color: #f7f8fa;
 }
 
 .pcarousel__card-desc {
   margin: 0 0 10px;
   font-size: 0.8rem;
   line-height: 1.45;
-  color: var(--color-text-muted, rgba(245, 246, 248, 0.68));
+  color: rgba(247, 248, 250, 0.74);
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
