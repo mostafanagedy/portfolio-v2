@@ -71,6 +71,29 @@
   animation-fill-mode: forwards;
 }
 
+.hero__tagline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  margin-bottom: clamp(6px, 1vh, 10px);
+  opacity: 0;
+  animation-fill-mode: forwards;
+}
+
+.hero__tagline-role {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.hero__tagline-sep {
+  color: var(--color-text-muted);
+  opacity: 0.65;
+}
+
 .hero__description {
   font-size: 0.85rem;
   color: var(--color-text-secondary);

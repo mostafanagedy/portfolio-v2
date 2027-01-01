@@ -392,3 +392,24 @@
     margin-top: 0;
   }
 }
+
+/* On a phone the workspace photo is cropped so tightly that a face and desk
+   clutter sit right behind the headline. The gradient keeps the palette and
+   lets the name and the portrait carry the page. Desktop keeps the photo. */
+@media (max-width: 700px) {
+  [data-theme="dark"] .home-ambient-bg {
+    background-image:
+      radial-gradient(
+        circle at 76% 8%,
+        rgba(251, 191, 36, 0.20) 0%,
+        rgba(251, 191, 36, 0.06) 30%,
+        rgba(0, 0, 0, 0) 60%
+      ),
+      radial-gradient(
+        circle at 12% 88%,
+        rgba(37, 99, 235, 0.10) 0%,
+        rgba(0, 0, 0, 0) 55%
+      ),
+      linear-gradient(180deg, #0b1220 0%, #0d1526 55%, #070a10 100%);
+  }
+}

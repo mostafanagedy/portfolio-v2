@@ -13,7 +13,6 @@ interface HeroProps {
 
 const techHighlights = [
   { name: "React", Icon: BrandIcons.React },
-  { name: "Angular", Icon: BrandIcons.Angular },
   { name: "Node.js", Icon: BrandIcons.Nodejs },
   { name: "MongoDB", Icon: BrandIcons.MongoDB },
   { name: "AWS", Icon: BrandIcons.AWS },
@@ -39,17 +38,12 @@ export default function Hero({ onViewProjects, onContact }: HeroProps) {
           </h1>
 
           <p
-            className="hero__title animate-fade-in-right"
+            className="hero__tagline animate-fade-in-right"
             style={{ animationDelay: "0.3s" }}
           >
-            MERN Stack | Front-End Developer
-          </p>
-
-          <p
-            className="hero__specialization animate-fade-in-right"
-            style={{ animationDelay: "0.35s" }}
-          >
-            React + Angular + AWS
+            <span className="hero__tagline-role">Full-Stack Developer</span>
+            <span className="hero__tagline-sep" aria-hidden="true">·</span>
+            <span className="hero__tagline-stack">React, Node.js, AWS</span>
           </p>
 
           <p
