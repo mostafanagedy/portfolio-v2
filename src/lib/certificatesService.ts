@@ -323,11 +323,15 @@ export async function fetchCertificatesFromGitHub(forceRefresh = false): Promise
   const treeData: GitTreeResponse = await res.json();
   const rawItems = treeData.tree || [];
 
+  // Files that are not separate credentials (see certificatesConfig.excludedFiles)
+  const excludedFiles = new Set(certificatesConfig.excludedFiles ?? []);
+
   // Parse certificates
   const rawCertificates: CertificateItem[] = [];
 
   rawItems.forEach((item, index) => {
     if (item.type !== "blob") return;
+    if (excludedFiles.has(item.path)) return;
     const parsed = parseCertificateItem(item, index, owner, repo, defaultBranch);
     if (!parsed) return;
     rawCertificates.push(parsed);
@@ -380,7 +384,10 @@ export async function fetchCertificatesFromGitHub(forceRefresh = false): Promise
   }
   featuredCertificates = featuredCertificates.slice(0, 3);
 
-  const categories = ["All", "LinkedIn Learning", "Coursera", "Workshops & Training"];
+  // Only offer category filters that actually hold certificates
+  const categories = ["All", "LinkedIn Learning", "Coursera", "Workshops & Training"].filter(
+    (category) => category === "All" || certificates.some((cert) => cert.category === category)
+  );
 
   // Unique Issuers
   const issuerSet = new Set<string>(["All Issuers"]);
