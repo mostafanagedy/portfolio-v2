@@ -162,10 +162,12 @@ export default function CertificatesPage() {
               <span className="certs-stat-pill__val">{categoryCounts["Coursera"] || 0}</span>
               <span className="certs-stat-pill__lbl">Coursera Verified</span>
             </div>
-            <div className="certs-stat-pill">
-              <span className="certs-stat-pill__val">{categoryCounts["Workshops & Training"] || 0}</span>
-              <span className="certs-stat-pill__lbl">Workshops</span>
-            </div>
+            {(categoryCounts["Workshops & Training"] || 0) > 0 && (
+              <div className="certs-stat-pill">
+                <span className="certs-stat-pill__val">{categoryCounts["Workshops & Training"]}</span>
+                <span className="certs-stat-pill__lbl">Workshops</span>
+              </div>
+            )}
           </div>
         </header>
 
